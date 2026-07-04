@@ -1,0 +1,21 @@
+[project]
+name = "pipeline-doctor"
+version = "0.1.0"
+description = "An AI agent that diagnoses failing data pipelines: reads logs, inspects schemas, runs SQL, and proposes a fix."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Walter Arellano" }]
+dependencies = [
+    "claude-agent-sdk>=0.1.0",
+]
+
+[project.scripts]
+pipeline-doctor = "pipeline_doctor.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["pipeline_doctor*"]
